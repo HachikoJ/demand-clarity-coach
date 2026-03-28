@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>demand-clarity-coach | 需求澄清与表达优化 Skill</title>
+  <meta name="description" content="把模糊想法变成可判断、可沟通、可执行需求的 Agent Skill。支持问题澄清、可行性判断、MVP 压缩与结构化表达优化。" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #020617;
+      --card: rgba(8, 14, 28, 0.9);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(34, 211, 238, 0.34);
+      --text: #e8f1ff;
+      --muted: #94a3b8;
+      --muted-2: #dbe7f8;
+      --primary: #2563eb;
+      --primary-2: #7c3aed;
+      --cyan: #22d3ee;
+      --green: #10b981;
+      --shadow: 0 24px 60px rgba(2, 6, 23, 0.42);
+    }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 14% 10%, rgba(37,99,235,.18), transparent 22%),
+        radial-gradient(circle at 88% 12%, rgba(16,185,129,.14), transparent 24%),
+        linear-gradient(180deg, #020617 0%, #07111f 34%, #0b1528 64%, #020617 100%);
+      min-height: 100vh;
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .hero { min-height: 92vh; display: flex; align-items: center; padding: 48px 0 64px; }
+    .hero-grid { width: 100%; display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 26px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px;
+      border: 1px solid rgba(34,211,238,.18); background: rgba(15,23,42,.48); color: #c7f7ff; font-size: .88rem; margin-bottom: 18px;
+    }
+    .product-name { font-size: clamp(3.2rem, 7vw, 5.8rem); line-height: .95; font-weight: 900; letter-spacing: -0.06em; margin-bottom: 14px; }
+    .product-tagline { font-size: clamp(1.08rem, 2vw, 1.36rem); color: #dbe8ff; margin-bottom: 12px; font-weight: 700; }
+    .hero-copy p { font-size: 1rem; color: var(--muted-2); margin-bottom: 12px; max-width: 650px; line-height: 1.78; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 22px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 24px; border-radius: 14px; text-decoration: none; font-weight: 700; border: 1px solid transparent; transition: transform .22s ease, box-shadow .22s ease, background .22s ease; }
+    .btn-primary { color: #fff; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%); box-shadow: 0 16px 38px rgba(37,99,235,.26); }
+    .btn-secondary { color: #e2e8f0; background: rgba(255,255,255,.04); border-color: rgba(148,163,184,.16); }
+    .btn:hover { transform: translateY(-2px); }
+    .hero-meta { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-chip { padding: 9px 14px; border-radius: 999px; background: rgba(255,255,255,.04); border: 1px solid rgba(148,163,184,.14); color: #d7e3f4; font-size: .88rem; }
+    .hero-side { display: grid; gap: 14px; }
+    .card { background: linear-gradient(180deg, rgba(10,16,30,.94), rgba(5,9,20,.92)); border: 1px solid var(--border); border-radius: 22px; box-shadow: var(--shadow); padding: 22px; }
+    .card h3 { font-size: .78rem; text-transform: uppercase; letter-spacing: .16em; color: var(--cyan); margin-bottom: 10px; }
+    .card p, .card li { color: var(--muted-2); line-height: 1.74; font-size: .97rem; }
+    .card ul { padding-left: 18px; }
+    .section { padding: 26px 0; }
+    .section-head { display: flex; justify-content: space-between; gap: 18px; align-items: end; margin-bottom: 18px; }
+    .section-title { font-size: 1.9rem; letter-spacing: -0.03em; }
+    .section-desc { color: var(--muted); max-width: 620px; line-height: 1.72; }
+    .feature-grid, .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .feature { background: rgba(8, 14, 28, 0.88); border: 1px solid var(--border); border-radius: 20px; padding: 22px; box-shadow: var(--shadow); }
+    .feature h4 { font-size: 1.08rem; margin-bottom: 10px; }
+    .feature p, .feature li { color: var(--muted); line-height: 1.72; font-size: .96rem; }
+    .feature ul { padding-left: 18px; }
+    .workflow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .step { background: rgba(8, 14, 28, 0.88); border: 1px solid var(--border); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); }
+    .step b { display: inline-block; margin-bottom: 8px; color: var(--green); font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; }
+    .step p { color: var(--muted-2); line-height: 1.68; font-size: .95rem; }
+    .repo-box { margin-top: 18px; background: rgba(8, 14, 28, 0.88); border: 1px solid var(--border-strong); border-radius: 20px; padding: 22px; box-shadow: var(--shadow); }
+    .repo-box p { color: var(--muted-2); margin-bottom: 8px; word-break: break-all; }
+    .footer { padding: 26px 0 54px; color: var(--muted); font-size: .94rem; text-align: center; }
+    @media (max-width: 1080px) {
+      .hero-grid, .feature-grid, .summary-grid, .workflow { grid-template-columns: 1fr; }
+      .section-head { flex-direction: column; align-items: flex-start; }
+      .hero { min-height: auto; padding-top: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Requirement Clarity · Feasibility Judgment · Structured Communication</div>
+          <div class="product-name">demand-clarity-coach</div>
+          <div class="product-tagline">把模糊想法压缩成更清楚、更可行、更可执行的真实需求</div>
+          <p>
+            这是一个面向需求澄清与表达优化的 Agent Skill。它不把“说得更长”当成“说得更清楚”，也不把“想法更大”当成“项目更值得做”，而是持续帮助用户把念头收敛成可判断、可协作、可执行的需求表达。
+          </p>
+          <p>
+            它的重点是：先区分问题和方案，再判断可行性，然后形成结构化需求，最后面向不同协作者翻译表达，并用结构化反馈持续迭代。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/HachikoJ/demand-clarity-coach">查看 GitHub 仓库</a>
+            <a class="btn btn-secondary" href="https://raw.githubusercontent.com/HachikoJ/demand-clarity-coach/main/README.md">查看 README</a>
+          </div>
+          <div class="hero-meta">
+            <span class="hero-chip">问题 / 方案分离</span>
+            <span class="hero-chip">可行性判断</span>
+            <span class="hero-chip">结构化需求</span>
+            <span class="hero-chip">MVP 压缩</span>
+            <span class="hero-chip">结构化反馈</span>
+          </div>
+        </div>
+        <div class="hero-side">
+          <div class="card">
+            <h3>这个 skill 真正解决什么</h3>
+            <p>
+              它解决的不是“怎么写出看起来像需求文档的文字”，而是“怎么让需求更不容易被误解、更容易被判断、更容易被执行”。
+            </p>
+          </div>
+          <div class="card">
+            <h3>它和普通文案润色的区别</h3>
+            <ul>
+              <li>不直接跟着方案走，而是先追问真实问题</li>
+              <li>不默认想法越大越好，而是先做可行性判断</li>
+              <li>不只改句子，而是重构需求结构</li>
+              <li>不只追求表达顺滑，而是追求下游协作准确</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>输出风格</h3>
+            <p>
+              更接近需求教练、可行性审查者与表达优化器的组合，而不是一个只会把话写得更正式的模板。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div><div class="section-title">核心能力</div></div>
+        <div class="section-desc">它补上的不是更多修辞，而是更清楚的问题定义、更明确的边界与更高质量的协作输入。</div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature"><h4>🧭 问题与方案分离</h4><p>先把“真实问题”讲清楚，再看方案是否合适，避免一开始就被方案绑架。</p></div>
+        <div class="feature"><h4>🔍 可行性判断</h4><p>从价值、范围、执行条件、采用可能性和风险角度判断需求是否成立。</p></div>
+        <div class="feature"><h4>🧱 结构化需求整理</h4><p>把背景、目标、用户、场景、范围、约束、验收标准与非目标系统化写清楚。</p></div>
+        <div class="feature"><h4>📦 MVP 压缩</h4><p>当需求过大时，主动收缩成更小、更可验证、更适合当前阶段的版本。</p></div>
+        <div class="feature"><h4>🗣️ 多角色表达翻译</h4><p>同一需求面向 AI、工程、设计、业务和决策者时，表达重点自动切换。</p></div>
+        <div class="feature"><h4>🔁 结构化反馈迭代</h4><p>用更可执行的反馈方式替代“改一下”“再优化”，缩短来回修正成本。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div><div class="section-title">方法论框架</div></div>
+        <div class="section-desc">一套从模糊念头到可执行需求的压缩与校正路径，重点是清楚、可行、可协作。</div>
+      </div>
+      <div class="workflow">
+        <div class="step"><b>Step 1</b><p>把用户给出的方案还原成更真实的问题。</p></div>
+        <div class="step"><b>Step 2</b><p>判断价值、范围、资源条件与主要风险。</p></div>
+        <div class="step"><b>Step 3</b><p>整理成结构化需求，而不是继续堆模糊描述。</p></div>
+        <div class="step"><b>Step 4</b><p>如果范围失控，主动压缩成更可执行的 MVP。</p></div>
+        <div class="step"><b>Step 5/6</b><p>翻译给不同接收者，并用结构化反馈推进迭代修正。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div><div class="section-title">典型使用场景</div></div>
+        <div class="section-desc">适合那些“想法已经有了，但表达不清、范围失控、协作容易误解”的需求场景。</div>
+      </div>
+      <div class="summary-grid">
+        <div class="feature"><h4>💡 模糊想法澄清</h4><p>把“我想做个系统 / 平台 / AI 工具”的模糊说法整理成真实问题与第一版需求。</p></div>
+        <div class="feature"><h4>🧪 方案可行性评估</h4><p>在真正投入开发前，先看这个想法是否值得做、适不适合现在做。</p></div>
+        <div class="feature"><h4>📝 表达训练</h4><p>帮助用户形成更适合 AI、产品、设计、开发协作的需求表达习惯。</p></div>
+      </div>
+      <div class="repo-box">
+        <p><strong>GitHub：</strong> https://github.com/HachikoJ/demand-clarity-coach</p>
+        <p><strong>核心价值：</strong> 不是把话写得更漂亮，而是把需求变得更清楚、更可行、更容易落地。</p>
+        <p><strong>适合对象：</strong> 产品经理、创业者、独立开发者、AI 协作者、经常需要表达需求但总觉得“说不清”的人</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">Made for clearer thinking, better requirements, and less downstream misunderstanding · by Wilson</div>
+</body>
+</html>
